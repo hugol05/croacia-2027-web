@@ -1,0 +1,714 @@
+{
+ "hero-costa": {
+  "file": "File:Aerial image of Primošten (view from the southeast).jpg",
+  "artist": "Carsten Steger",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Primo%C5%A1ten_(view_from_the_southeast).jpg",
+  "w": 1500,
+  "h": 1038
+ },
+ "z-zadar": {
+  "file": "File:Croatian islands bgiu.JPG",
+  "artist": "Bogdan Giușcă",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croatian_islands_bgiu.JPG",
+  "w": 1500,
+  "h": 1000
+ },
+ "z-sibenik": {
+  "file": "File:La Vida De Colores (110012239).jpeg",
+  "artist": "Jusezam",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:La_Vida_De_Colores_(110012239).jpeg",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-rajska": {
+  "file": "File:20140505 Rab Lopar Rajska plaža (cropped to Lukovac).jpg",
+  "artist": "Isiwal",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20140505_Rab_Lopar_Rajska_pla%C5%BEa_(cropped_to_Lukovac).jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-oprna": {
+  "file": "File:Bay on krk croatia (4805457905).jpg",
+  "artist": "Armin Gruber",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bay_on_krk_croatia_(4805457905).jpg",
+  "w": 1500,
+  "h": 330
+ },
+ "kv-cikat": {
+  "file": "File:Mali Lošinj - pješćana plaža Čikat.2.jpg",
+  "artist": "Silverije",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mali_Lo%C5%A1inj_-_pje%C5%A1%C4%87ana_pla%C5%BEa_%C4%8Cikat.2.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-kostrena": {
+  "file": "File:Uvala Žurkovo.JPG",
+  "artist": "Original uploader was Green green grass of home at hr.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Uvala_%C5%BDurkovo.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-moscenicka": {
+  "file": "File:MoscenickaDraga 3.jpg",
+  "artist": "Mario Fajt",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:MoscenickaDraga_3.jpg",
+  "w": 956,
+  "h": 598
+ },
+ "kv-rijeka": {
+  "file": "File:Rijeka Korzo in July 2023.jpg",
+  "artist": "Koreanovsky",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rijeka_Korzo_in_July_2023.jpg",
+  "w": 1500,
+  "h": 1500
+ },
+ "kv-opatija": {
+  "file": "File:Croatia BW 2014-10-10 12-43-55.jpg",
+  "artist": "Berthold Werner",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croatia_BW_2014-10-10_12-43-55.jpg",
+  "w": 1500,
+  "h": 985
+ },
+ "kv-vrbnik": {
+  "file": "File:Vrbnik krk croatia.jpg",
+  "artist": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "page": "https://commons.wikimedia.org/wiki/File:Vrbnik_krk_croatia.jpg",
+  "w": 1500,
+  "h": 843
+ },
+ "kv-rab-town": {
+  "file": "File:20140505 Rab old town 1.jpg",
+  "artist": "Isiwal",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:20140505_Rab_old_town_1.jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "kv-losinj": {
+  "file": "File:Mali Losinj 01.jpg",
+  "artist": "K. Korlevic",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Mali_Losinj_01.jpg",
+  "w": 1024,
+  "h": 769
+ },
+ "kv-scampi": {
+  "file": "File:Seafood and fish dish.jpg",
+  "artist": "Luca.favorido",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seafood_and_fish_dish.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-kraljicina": {
+  "file": "File:Kraljičina plaža u suton.jpg",
+  "artist": "Magdalena Miočev",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kralji%C4%8Dina_pla%C5%BEa_u_suton.jpg",
+  "w": 1500,
+  "h": 2000
+ },
+ "za-sakarun": {
+  "file": "File:Sakarun, Dugi otok.JPG",
+  "artist": "Mich973",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sakarun,_Dugi_otok.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-telascica": {
+  "file": "File:Dugi Otok, Naturpark Telašćica, Park prirode Telašćica - panoramio.jpg",
+  "artist": "qwesy qwesy",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dugi_Otok,_Naturpark_Tela%C5%A1%C4%87ica,_Park_prirode_Tela%C5%A1%C4%87ica_-_panoramio.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-ugljan": {
+  "file": "File:Island of Ugljan 2011 02.jpg",
+  "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Island_of_Ugljan_2011_02.jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "za-paklenica": {
+  "file": "File:Velika Paklenica panorama.JPG",
+  "artist": "Pudelek (Marcin Szala)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Velika_Paklenica_panorama.JPG",
+  "w": 1500,
+  "h": 354
+ },
+ "za-kornati": {
+  "file": "File:Kornati 2.JPG",
+  "artist": "Ivana",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kornati_2.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-vransko": {
+  "file": "File:Park prirode Vransko jezero 3.jpg",
+  "artist": "Miroslav.vajdic",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Park_prirode_Vransko_jezero_3.jpg",
+  "w": 1500,
+  "h": 844
+ },
+ "za-zadar": {
+  "file": "File:Sunset in Zadar (Sea organ).jpg",
+  "artist": "PJL",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_in_Zadar_(Sea_organ).jpg",
+  "w": 1500,
+  "h": 1004
+ },
+ "za-zadar-forum": {
+  "file": "File:Roman forum zadar croatia.jpg",
+  "artist": "Palauenc05",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Roman_forum_zadar_croatia.jpg",
+  "w": 1500,
+  "h": 1053
+ },
+ "za-nin": {
+  "file": "File:Nin - Gornja vrata.JPG",
+  "artist": "Pudelek (Marcin Szala)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nin_-_Gornja_vrata.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-pag-town": {
+  "file": "File:Pag town.jpg",
+  "artist": "Palauenc05",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pag_town.jpg",
+  "w": 1500,
+  "h": 906
+ },
+ "ss-primosten-b": {
+  "file": "File:Primošten, Croatia - panoramio (46).jpg",
+  "artist": "Luboš Holič",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primo%C5%A1ten,_Croatia_-_panoramio_(46).jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-rogoznica": {
+  "file": "File:Lokva Rogoznica, Croatia (croatia dreaming).jpg",
+  "artist": "Frane Kapić",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lokva_Rogoznica,_Croatia_(croatia_dreaming).jpg",
+  "w": 1500,
+  "h": 1288
+ },
+ "ss-kasjuni": {
+  "file": "File:Inbound8323463187885079588.jpg",
+  "artist": "Marjanko1103",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Inbound8323463187885079588.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-nugal": {
+  "file": "File:Nugal beach MakarskaTucepi.jpg",
+  "artist": "Tengilorg",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nugal_beach_MakarskaTucepi.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-krka": {
+  "file": "File:Skradinski buk waterfall – NP Krka – 2016.jpg",
+  "artist": "Skot",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Skradinski_buk_waterfall_%E2%80%93_NP_Krka_%E2%80%93_2016.jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "ss-rafting": {
+  "file": "File:Rafting Cetina 07.jpg",
+  "artist": "Cookies4ever",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rafting_Cetina_07.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-trogir": {
+  "file": "File:Trogir Old Town (Croatia).jpg",
+  "artist": "Marija19th11",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trogir_Old_Town_(Croatia).jpg",
+  "w": 1440,
+  "h": 1080
+ },
+ "ss-bacvice": {
+  "file": "File:Strand Bacvice in Split, Kroatien (48608740097).jpg",
+  "artist": "dronepicr",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Strand_Bacvice_in_Split,_Kroatien_(48608740097).jpg",
+  "w": 1500,
+  "h": 999
+ },
+ "ss-primosten": {
+  "file": "File:Primosten peninsula.jpg",
+  "artist": "Roman Klementschitz, Wien",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primosten_peninsula.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-pazar": {
+  "file": "File:Croatia-01446 - Silver Gate (9554330868).jpg",
+  "artist": "Dennis G. Jarvis",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croatia-01446_-_Silver_Gate_(9554330868).jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "cl-zagreb-apt": {
+  "file": "File:Zagreb Airport Terminal 20170506202544.jpg",
+  "artist": "Tromber",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zagreb_Airport_Terminal_20170506202544.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "cl-a1": {
+  "file": "File:A1 motorway near Gospić.jpg",
+  "artist": "Pudelek (Marcin Szala)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A1_motorway_near_Gospi%C4%87.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "cl-ferry": {
+  "file": "File:Jadrolinija Ferry, Split.jpg",
+  "artist": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jadrolinija_Ferry,_Split.jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "cl-zagreb": {
+  "file": "File:Estatua de Ban Jelacic, Zagreb, Croacia, 2014-04-20, DD 03.JPG",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Estatua_de_Ban_Jelacic,_Zagreb,_Croacia,_2014-04-20,_DD_03.JPG",
+  "w": 1500,
+  "h": 1123
+ },
+ "z-kvarner": {
+  "file": "File:BaskaKrkIsand.jpg",
+  "artist": "Abrget47j",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:BaskaKrkIsand.jpg",
+  "w": 1500,
+  "h": 693
+ },
+ "kv-vela-plaza": {
+  "file": "File:Baška beach.jpg",
+  "artist": "harassek",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ba%C5%A1ka_beach.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-stara-baska": {
+  "file": "File:Zachód słońca nad zatoką Uvala Stara Baška, Krk (2025-09-21 1).jpg",
+  "artist": "Olgierd Rudak",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zach%C3%B3d_s%C5%82o%C5%84ca_nad_zatok%C4%85_Uvala_Stara_Ba%C5%A1ka,_Krk_(2025-09-21_1).jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-sveti-ivan": {
+  "file": "File:Lubenice-Cres - panoramio.jpg",
+  "artist": "Guba Zoky Rabko",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lubenice-Cres_-_panoramio.jpg",
+  "w": 1500,
+  "h": 1124
+ },
+ "kv-ucka": {
+  "file": "File:Ucka-Kvarner1.jpg",
+  "artist": "Sl-Ziga",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ucka-Kvarner1.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "kv-risnjak": {
+  "file": "File:Forest roads, Risnjak National Park, Croatia 08.jpg",
+  "artist": "Michal Klajban",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Forest_roads,_Risnjak_National_Park,_Croatia_08.jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "kv-kupa": {
+  "file": "File:River Kupa. Borderland - View from Croatia - panoramio.jpg",
+  "artist": "Guba Zoky Rabko",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:River_Kupa._Borderland_-_View_from_Croatia_-_panoramio.jpg",
+  "w": 1152,
+  "h": 864
+ },
+ "kv-trsat": {
+  "file": "File:Trsat Castle view to Rijeka.jpg",
+  "artist": "Laserlicht",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Trsat_Castle_view_to_Rijeka.jpg",
+  "w": 1500,
+  "h": 1000
+ },
+ "za-velebit": {
+  "file": "File:Pag Velebit Gebirge.jpg",
+  "artist": "Palauenc05",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pag_Velebit_Gebirge.jpg",
+  "w": 1500,
+  "h": 886
+ },
+ "za-biograd": {
+  "file": "File:Biograd-na-more-1.JPG",
+  "artist": "japus",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Biograd-na-more-1.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-pag-cheese": {
+  "file": "File:Paški sir.JPG",
+  "artist": "Silverije",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pa%C5%A1ki_sir.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-maraschino": {
+  "file": "File:Market, Zadar (P1080719).jpg",
+  "artist": "Matti Blume",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Market,_Zadar_(P1080719).jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-marjan": {
+  "file": "File:Split - a view from Marjan - panoramio.jpg",
+  "artist": "dominkod",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Split_-_a_view_from_Marjan_-_panoramio.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ss-sibenik": {
+  "file": "File:Šibenik BW 2024-09-30 11-57-19.jpg",
+  "artist": "Berthold Werner",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C5%A0ibenik_BW_2024-09-30_11-57-19.jpg",
+  "w": 1500,
+  "h": 2420
+ },
+ "ss-peka": {
+  "file": "File:Food of croatia.JPG",
+  "artist": "Vikiçizer",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Food_of_croatia.JPG",
+  "w": 1500,
+  "h": 1125
+ },
+ "cl-bora": {
+  "file": "File:Velebitski kanal 01.jpg",
+  "artist": "Joadl",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Velebitski_kanal_01.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "ex-plitvice": {
+  "file": "File:Waterfall in plitvice lakes national park, croatia.jpg",
+  "artist": "Someone35",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Waterfall_in_plitvice_lakes_national_park,_croatia.jpg",
+  "w": 1500,
+  "h": 2000
+ },
+ "ex-rovinj": {
+  "file": "File:Rovinj Old Town.jpg",
+  "artist": "Einaz80",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rovinj_Old_Town.jpg",
+  "w": 1500,
+  "h": 1125
+ },
+ "za-zrce": {
+  "file": "File:Kalypso Club Zrce.png",
+  "artist": "Zrce.eu Tours UG",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kalypso_Club_Zrce.png",
+  "w": 997,
+  "h": 560
+ },
+ "ss-zlatni-rat": {
+  "file": "File:Zlatni rat beach twist - Bol Brac Croatia.jpg",
+  "artist": "Marin0110",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Zlatni_rat_beach_twist_-_Bol_Brac_Croatia.jpg",
+  "w": 1280,
+  "h": 719
+ },
+ "z-istria": {
+  "file": "File:Town of Rovinj, Croatia (20063724820).jpg",
+  "artist": "Jeroen Komen from Utrecht, Netherlands",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Town_of_Rovinj,_Croatia_(20063724820).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "is-pula-arena": {
+  "file": "File:Anfiteatro de Pula, Croacia, 2017-04-17, DD 13-18 HDR PAN.jpg",
+  "artist": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Anfiteatro_de_Pula,_Croacia,_2017-04-17,_DD_13-18_HDR_PAN.jpg",
+  "w": 1280,
+  "h": 724
+ },
+ "is-kamenjak": {
+  "file": "File:Cliff At Cape Kamenjak Croatia (8259609).jpeg",
+  "artist": "Christian Harrer",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cliff_At_Cape_Kamenjak_Croatia_(8259609).jpeg",
+  "w": 1280,
+  "h": 853
+ },
+ "is-porec": {
+  "file": "File:Croatia Porec Euphrasius Basilika BW 2014-10-08 11-13-28.jpg",
+  "artist": "Berthold Werner",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croatia_Porec_Euphrasius_Basilika_BW_2014-10-08_11-13-28.jpg",
+  "w": 1280,
+  "h": 1863
+ },
+ "is-motovun": {
+  "file": "File:Old town Motovun on scenic hill. Istria, Croatia (52829649740).jpg",
+  "artist": "Jernej Furman from Slovenia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_town_Motovun_on_scenic_hill._Istria,_Croatia_(52829649740).jpg",
+  "w": 1280,
+  "h": 823
+ },
+ "is-lim": {
+  "file": "File:Limski Istria 1.jpg",
+  "artist": "Aconcagua (talk)",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Limski_Istria_1.jpg",
+  "w": 1280,
+  "h": 852
+ },
+ "is-medulin": {
+  "file": "File:Plaža Medulin.2.jpg",
+  "artist": "Silverije",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pla%C5%BEa_Medulin.2.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "is-zlatni-rt": {
+  "file": "File:Seaview Zlatni rt Park (93278448).jpg",
+  "artist": "Patrick from Altomünster, Germany",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seaview_Zlatni_rt_Park_(93278448).jpg",
+  "w": 1024,
+  "h": 680
+ },
+ "is-pazin": {
+  "file": "File:Pazin 2004 panorama.jpg",
+  "artist": "No machine-readable author provided. Kork~commonswiki assumed (based on copyright claims).",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Pazin_2004_panorama.jpg",
+  "w": 1280,
+  "h": 962
+ },
+ "is-fazana": {
+  "file": "File:Croatia Fazana 2014-10-11 13-05-53.jpg",
+  "artist": "Berthold Werner",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Croatia_Fazana_2014-10-11_13-05-53.jpg",
+  "w": 1280,
+  "h": 879
+ },
+ "bo-kayak": {
+  "file": "File:Sea Kayak.JPG",
+  "artist": "Thruxton",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sea_Kayak.JPG",
+  "w": 1280,
+  "h": 960
+ },
+ "bo-cueva": {
+  "file": "File:Biševo - Blue Cave - 2021-07-30 11-56-09 2642.jpg",
+  "artist": "Pierre-Selim Huard",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bi%C5%A1evo_-_Blue_Cave_-_2021-07-30_11-56-09_2642.jpg",
+  "w": 1280,
+  "h": 720
+ },
+ "bo-vela": {
+  "file": "File:Adriatic Sea (164675277).jpeg",
+  "artist": "Gerard Stańczak",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Adriatic_Sea_(164675277).jpeg",
+  "w": 1280,
+  "h": 853
+ },
+ "ss-solta": {
+  "file": "File:Šolta, Croatia OpenStreetMap.png",
+  "artist": "OpenStreetMap contributors",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%C5%A0olta,_Croatia_OpenStreetMap.png",
+  "w": 1280,
+  "h": 671
+ },
+ "is-brijuni": {
+  "file": "File:Brijuni National Park.jpg",
+  "artist": "Nebul(oz)a",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brijuni_National_Park.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "is-truffles": {
+  "file": "File:ზაფხულის ტრიუფელი Summer Truffle - Tuber aestivum.jpg",
+  "artist": "Giorgi Sulamanidze",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E1%83%96%E1%83%90%E1%83%A4%E1%83%AE%E1%83%A3%E1%83%9A%E1%83%98%E1%83%A1_%E1%83%A2%E1%83%A0%E1%83%98%E1%83%A3%E1%83%A4%E1%83%94%E1%83%9A%E1%83%98_Summer_Truffle_-_Tuber_aestivum.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "is-hum": {
+  "file": "File:Hum Croatia.jpg",
+  "artist": "Sheeba Samuel",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hum_Croatia.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "is-vino": {
+  "file": "File:Vineyards of Istria (Croatia).jpg",
+  "artist": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vineyards_of_Istria_(Croatia).jpg",
+  "w": 1280,
+  "h": 633
+ },
+ "bo-lancha": {
+  "file": "File:Sailing and motorboating (Adriatic Sea).jpg",
+  "artist": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sailing_and_motorboating_(Adriatic_Sea).jpg",
+  "w": 1280,
+  "h": 911
+ },
+ "bo-marina": {
+  "file": "File:Marina, Croatia - panoramio.jpg",
+  "artist": "ARKADIUSZ MARKIEWICZ",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marina,_Croatia_-_panoramio.jpg",
+  "w": 1280,
+  "h": 721
+ },
+ "bo-buceo": {
+  "file": "File:Scuba diver SCTLD antibiotic paste.png",
+  "artist": "Joe Snyder/NOAA",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Scuba_diver_SCTLD_antibiotic_paste.png",
+  "w": 1153,
+  "h": 939
+ },
+ "za-kolovare": {
+  "file": "File:Bouncy castle in the sea at Kolovare beach in Zadar, Croatia (48670415427).jpg",
+  "artist": "dronepicr",
+  "license": "CC BY 2.0, recortada",
+  "page": "https://commons.wikimedia.org/wiki/File:Bouncy_castle_in_the_sea_at_Kolovare_beach_in_Zadar%2C_Croatia_%2848670415427%29.jpg"
+ },
+ "za-nin-reina": {
+  "file": "File:Queen's Beach and the Velebit mountains, Nin (IMG 5508).jpg",
+  "artist": "Tomasz Chralowicz",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Queen%27s_Beach_and_the_Velebit_mountains%2C_Nin_%28IMG_5508%29.jpg"
+ },
+ "za-lojena": {
+  "file": "File:Lojena, Levrnaka 20240721 161.jpg",
+  "artist": "Argo Navis",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lojena%2C_Levrnaka_20240721_161.jpg"
+ },
+ "za-zadar-costa": {
+  "file": "File:Strand Kolovare an der Adriatischen Küste von Zadar, Kroatien (48670416747).jpg",
+  "artist": "dronepicr",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Strand_Kolovare_an_der_Adriatischen_K%C3%BCste_von_Zadar%2C_Kroatien_%2848670416747%29.jpg"
+ },
+ "za-sakarun-arena": {
+  "file": "File:Dugi Otok Greta Ceresini.jpg",
+  "artist": "Greta Ceresini from Piacenza",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dugi_Otok_Greta_Ceresini.jpg"
+ },
+ "za-aquarius": {
+  "file": "File:DISKO AQUARIUS 2010 - panoramio.jpg",
+  "artist": "ANDREJ NEUHERZ",
+  "license": "CC BY-SA 3.0, recortada",
+  "page": "https://commons.wikimedia.org/wiki/File:DISKO_AQUARIUS_2010_-_panoramio.jpg"
+ },
+ "kv-vojak": {
+  "file": "File:Cicarija.jpg",
+  "artist": "GDujmovic",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cicarija.jpg"
+ },
+ "kv-ucka-mar": {
+  "file": "File:Park prirode Učka 1.jpg",
+  "artist": "Ana-Marija V. B.",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Park_prirode_U%C4%8Dka_1.jpg"
+ },
+ "is-motovun-pueblo": {
+  "file": "File:Old town of Motovun on the hill, beautiful architecture in Istria, Croatia (52829428799).jpg",
+  "artist": "Jernej Furman from Slovenia",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_town_of_Motovun_on_the_hill%2C_beautiful_architecture_in_Istria%2C_Croatia_%2852829428799%29.jpg"
+ },
+ "is-rovinj-puerto": {
+  "file": "File:Kroatien Rovinj Stadtansichten 03.jpg",
+  "artist": "Georg Karl Ell",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kroatien_Rovinj_Stadtansichten_03.jpg"
+ },
+ "za-zrce-playa": {
+  "file": "File:Strand Zrce mit Blick auf Club Kalypso.JPG",
+  "artist": "Zrce.eu Tours UG",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Strand_Zrce_mit_Blick_auf_Club_Kalypso.JPG"
+ },
+ "is-rovinj-aire": {
+  "file": "File:Town of Rovinj, Croatia (20063724820).jpg",
+  "artist": "Jeroen Komen from Utrecht, Netherlands",
+  "license": "CC BY-SA 2.0, recortada",
+  "page": "https://commons.wikimedia.org/wiki/File:Town_of_Rovinj,_Croatia_(20063724820).jpg"
+ }
+}

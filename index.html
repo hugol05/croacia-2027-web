@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mapa · Croacia 2027</title>
+<meta name="description" content="Casas para diez en julio de 2027, con el total del viaje por persona, y qué hay cerca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&amp;display=swap">
+<link rel="stylesheet" href="assets/maplibre-gl.css">
+<link rel="stylesheet" href="assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23008053'/><rect y='3' width='10' height='4' fill='white'/></svg>">
+</head>
+<body class="en-mapa">
+<main>
+  <h1 class="sr">Casas para diez en julio de 2027. Precios por persona</h1>
+  <div id="mapa"></div>
+  <div class="etiquetas"></div>
+  <section class="lista" aria-label="Casas en lista" hidden><ul></ul></section>
+  <div class="mando">
+    <nav class="nav" aria-label="Principal"><a href="index.html" aria-current="page">Mapa</a><a href="favoritas.html">Favoritas</a><a href="datos.html">Datos</a></nav>
+    <div class="paises" role="group" aria-label="País"></div>
+    <div class="pastillas" role="group" aria-label="Filtros"></div>
+    <p class="resultado" role="status"><span class="cuenta-m"></span> <span class="sin-vuelo" hidden></span></p>
+    <button type="button" class="pastilla vista-b" data-vista></button>
+  </div>
+  <div class="cuadro" hidden></div>
+  <div class="capas"><button type="button" class="pastilla" data-abrecapas data-pone="capas"><span class="sr">Capas</span></button><ul aria-label="Qué se ve en el mapa"></ul></div>
+  <div class="vistas" role="group" aria-label="Fondo"><button type="button" data-fondo="satelite">Satélite</button><button type="button" data-fondo="mapa">Mapa</button><button type="button" data-zoom="1" aria-label="Acercar"><svg class="picto" viewBox="0 0 24 24"><path d="M10.5 4h3v6.5H20v3h-6.5V20h-3v-6.5H4v-3h6.500z"/></svg></button><button type="button" data-zoom="-1" aria-label="Alejar"><svg class="picto" viewBox="0 0 24 24"><path d="M4 10.5h16v3H4z"/></svg></button></div>
+  <div class="semanas" role="group" aria-label="Semana"></div>
+  <div class="mini" hidden></div>
+  <div class="aviso" hidden></div>
+  <aside class="ficha-m" aria-label="Casa elegida" hidden></aside>
+  <noscript><p class="tramo">Esta página necesita JavaScript.</p></noscript>
+</main>
+<script src="assets/maplibre-gl.js"></script>
+<script src="assets/paises.js"></script>
+<script src="assets/viaje.js"></script>
+<script src="assets/rutas.js"></script>
+<script src="assets/costes.js"></script>
+<script src="assets/web.js"></script>
+<script src="assets/mapa.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fotos y mapas · Croacia 2027</title>
+<meta name="description" content="Autoría y licencia de las fotografías.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&amp;display=swap">
+<link rel="stylesheet" href="assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' fill='%23008053'/><rect y='3' width='10' height='4' fill='white'/></svg>">
+</head>
+<body>
+<nav class="nav fija" aria-label="Principal"><a href="index.html">Mapa</a><a href="favoritas.html">Favoritas</a><a href="datos.html" aria-current="page">Datos</a></nav>
+<main class="lisa">
+  <h1>Fotos y mapas</h1>
+  <section><p>Las fotos de las casas son de sus anunciantes y se cargan desde cada portal: abrid la casa para ir a su ficha. Las de lugares tienen licencia libre. </p><p>Satélite: <a href="https://s2maps.eu" rel="noopener">Sentinel-2 cloudless</a> de EOX IT Services GmbH, con datos Copernicus Sentinel de 2024 modificados (CC BY-NC-SA 4.0, solo uso no comercial). Mapa: <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a>, © OpenMapTiles, © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>. Contornos: Natural Earth. Rutas en coche: OSRM.</p></section>
+  <section><div class="rueda"><table id="t-cred"><thead><tr><th scope="col">Foto</th><th scope="col">Autoría</th><th scope="col">Licencia</th></tr></thead><tbody></tbody></table></div></section>
+</main>
+<script src="assets/creditos.js"></script>
+<script src="assets/web.js"></script>
+<script>
+document.querySelector('#t-cred tbody').innerHTML = CREDITOS.map(c => '<tr><th scope="row"><a href="' + seguro(c.u) + '" rel="noopener">' + seguro(c.t) + '</a></th><td>' + seguro(c.a) + '</td><td>' + seguro(c.l) + '</td></tr>').join('');
+</script>
+</body>
+</html>

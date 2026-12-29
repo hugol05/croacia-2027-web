@@ -1,0 +1,8 @@
+/* Dónde hemos mirado: un portal por fila; lleno = búsqueda completa, a medias = solo el calendario de casas ya guardadas, hueco = no. */
+(function () {
+  const Z = [['istria', 'Istria'], ['kvarner', 'Kvarner'], ['zadar', 'Zadar'], ['sibenik-split', 'Split']], SEMANA = { 3: '3–10', 7: '7–14', 8: '8–15', 13: '13–20', 14: '14–21' }, S = Object.keys(SEMANA), dia = s => SEMANA[s];
+  const DICE = { si: ', sí', medio: ', solo casas guardadas', no: ', no' }, celda = (e, t) => '<td class="' + e + '"><i></i><span class="sr">' + t + DICE[e] + '</span></td>', como = (m, s) => m.busqueda.includes(s) ? 'si' : m.semanas.includes(s) ? 'medio' : 'no';
+  document.querySelector('.mirado').innerHTML = '<ul class="clave"><li class="si"><i></i>Búsqueda completa</li><li class="medio"><i></i>Solo el calendario de casas guardadas</li><li class="no"><i></i>Sin mirar</li></ul><table><thead><tr><th scope="col">Portal</th>' + Z.map(z => '<th scope="col" data-c="' + z[1].slice(0, 3) + '">' + z[1] + '</th>').join('') + S.map((s, i) => '<th scope="col"' + (i ? '' : ' class="corte"') + ' data-c="' + s + '">' + dia(s) + '</th>').join('') + '<th scope="col" class="ult">Resultado</th></tr></thead><tbody>'
+    + VIAJE.mirado.map(m => '<tr' + (m.estado === 'Leído' ? '' : ' class="mal"') + '><th scope="row">' + seguro(m.portal) + '</th>' + Z.map(z => celda(m.zonas.includes(z[0]) ? 'si' : 'no', z[1])).join('') + S.map((s, i) => celda(como(m, s), dia(s) + ' de julio').replace('class="', i ? 'class="' : 'class="corte ')).join('')
+      + '<td class="ult">' + seguro(m.estado === 'Leído' ? (m.casas ? m.casas + (m.casas === 1 ? ' casa' : ' casas') : 'Repite otras') : m.estado) + '</td></tr>').join('') + '</tbody></table>';
+})();
