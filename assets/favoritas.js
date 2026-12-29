@@ -3,11 +3,24 @@
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], lista = [];
   const enlace = (x, s) => 'index.html?' + (x.c.pais === 'croacia' ? '' : 'pais=' + x.c.pais + '&') + 'casa=' + x.c.id + (x.v ? '&semana=' + x.v.semana : '') + (s ? '&sitio=' + s : '');
   const fecha = (s, i) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + i); return DIAS[d.getDay()] + ' ' + d.getDate(); };
-  document.querySelector('.favoritas').innerHTML = VIAJE.favoritas.map(g => '<section><h2>' + seguro(g.nombre) + '</h2><ul' + (g.casas.some(x => x.dias) ? ' class="con-dias"' : '') + '>' + g.casas.map(f => {
+  const secciones = VIAJE.favoritas.map(g => '<section><h2>' + seguro(g.nombre) + '</h2><ul' + (g.casas.some(x => x.dias) ? ' class="con-dias"' : '') + '>' + g.casas.map(f => {
     const c = casaPorId(f.casa), v = mejorDe(c, f.semana ? [f.semana] : Object.keys(c.precios)), x = { ...f, c, v, g: g.nombre }; lista.push(x);
-    return '<li><a href="' + enlace(x) + '"><span data-foto>' + imagen(c.fotos[0], 1200, 'loading="lazy"') + '</span><h3>' + seguro(c.nombre) + '</h3>' + (v ? '<b>' + eur(v.total) + '</b>' : '') + '</a><p>' + (v ? 'Semana ' + larga(v.semana) + '. ' : '') + seguro(f.porque) + '</p>'
+    return '<li>' + (f.video ? '<button type="button" class="ver-video" data-video="' + f.video + '" aria-label="Ver el vídeo de ' + seguro(c.nombre) + '"><img src="assets/video/' + f.video + '.jpg" alt=""><span>' + picto('reproducir') + 'Ver la semana</span></button>' : '') + '<a href="' + enlace(x) + '">' + (f.video ? '' : '<span data-foto>' + imagen(c.fotos[0], 1200, 'loading="lazy"') + '</span>') + '<h3>' + seguro(c.nombre) + '</h3>' + (v ? '<b>' + eur(v.total) + '</b>' : '') + '</a><p>' + (v ? 'Semana ' + larga(v.semana) + '. ' : '') + seguro(f.porque) + '</p>'
       + (f.dias && v ? '<ol>' + f.dias.map((d, i) => '<li><span>' + fecha(v.semana, i) + '</span>' + (d.sitios && d.sitios.length ? '<a href="' + enlace(x, d.sitios[0]) + '">' + seguro(d.que) + '</a>' : '<span>' + seguro(d.que) + '</span>') + '</li>').join('') + '</ol>' : '') + '</li>';
-  }).join('') + '</ul></section>').join('');
+  }).join('') + '</ul></section>');
+  secciones.splice(1, 0, '<section class="baratos"><h2>Las más baratas</h2><p>Por persona, con casa, avión, coche y comida.</p><div class="segmentos" role="group" aria-label="Filtrar">' + [['todas', 'Todas'], ['piscina', 'Con piscina'], ['croacia', 'En Croacia']].map(([k, n], i) => '<button type="button" data-f="' + k + '" aria-pressed="' + !i + '">' + n + '</button>').join('') + '</div><ol></ol></section>');
+  document.querySelector('.favoritas').innerHTML = secciones.join('');
+
+  /* de menos a más, por persona y todo incluido, cada casa en su semana más barata */
+  const PAIS = { croacia: 'Croacia', albania: 'Albania', montenegro: 'Montenegro', agadir: 'Marruecos' }, orden = VIAJE.casas.filter(c => c.fotos.length).map(c => ({ c, v: mejorDe(c, Object.keys(c.precios)) })).filter(x => x.v && x.v.total).sort((a, b) => a.v.total - b.v.total);
+  const PASA = { todas: () => true, piscina: c => c.piscina === 'privada' || c.piscina === 'compartida', croacia: c => c.pais === 'croacia' }, cabe = document.querySelector('.baratos ol');
+  const baratas = k => { cabe.innerHTML = orden.filter(x => PASA[k](x.c)).slice(0, 10).map(x => '<li><a href="' + enlace(x) + '"><span data-foto>' + imagen(x.c.fotos[0], 480, 'loading="lazy"') + '</span><h3>' + seguro(x.c.nombre) + '</h3><span class="donde">' + seguro([x.c.lugar, PAIS[x.c.pais]].join(', ')) + '</span><span class="tiene">' + [x.c.piscina === 'privada' || x.c.piscina === 'compartida' ? 'Piscina ' + x.c.piscina : '', x.c.camas && x.c.camas < 10 ? 'Cama para ' + x.c.camas + ' de los 10' : ''].filter(Boolean).join('. ') + '</span><span class="cuando">' + corta(x.v.semana) + ' de julio</span><b>' + eur(x.v.total) + '</b></a></li>').join(''); };
+  baratas('todas'); document.querySelector('.baratos .segmentos').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; b.parentNode.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); baratas(b.dataset.f); });
+
+  const cine = document.querySelector('.cine'), peli = cine.querySelector('video');
+  document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => { peli.src = 'assets/video/' + b.dataset.video + '.mp4'; peli.poster = 'assets/video/' + b.dataset.video + '.jpg'; cine.showModal(); peli.play().catch(() => {}); if (cine.requestFullscreen) cine.requestFullscreen().catch(() => {}); }));
+  const cierra = () => { if (cine.open) cine.close(); }; cine.querySelector('button').addEventListener('click', cierra); peli.addEventListener('ended', cierra);
+  cine.addEventListener('close', () => { peli.pause(); peli.removeAttribute('src'); peli.load(); if (document.fullscreenElement) document.exitFullscreen(); }); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) cierra(); });
 
   const unicas = lista.filter((x, i) => lista.findIndex(y => y.c === x.c) === i), p = document.querySelector('.pase'); let n = -1;
   function ve(i) {
