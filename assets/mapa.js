@@ -5,29 +5,31 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const movil = matchMedia('(max-width: 820px)'), caja = $('#mapa'), capaHTML = $('.etiquetas'), ficha = $('.ficha-m'), mini = $('.mini'), lista = $('.lista'), aviso = $('.aviso');
   const CAPAS = { playas: 'Playas', barcos: 'Barcos', montanas: 'Montañas y rutas', parques: 'Parques', pueblos: 'Pueblos', historia: 'Historia', noche: 'Noche', agua: 'Agua' };
-  const NOMBRE_PAIS = { croacia: [16.35, 45.62, 'Croacia'], albania: [20.15, 40.95, 'Albania'], montenegro: [19.35, 42.88, 'Montenegro'], agadir: [-8.55, 30.75, 'Marruecos'] };
+  const NOMBRE_PAIS = { croacia: [16.35, 45.62, 'Croacia'], albania: [20.15, 40.95, 'Albania'], montenegro: [19.35, 42.88, 'Montenegro'], agadir: [-8.55, 30.75, 'Marruecos'], italia: [12.6, 42.6, 'Italia'], creta: [24.9, 34.75, 'Creta'] };
+
+  const ZONAS = Object.fromEntries((VIAJE.zonas || []).map(z => [z.id, z]));
 
   /* ── estado y dirección: todo lo elegido viaja en la URL ── */
-  const VACIO = { pais: 'croacia', semana: '', max: 0, origen: '', tipo: '', piscina: '', playa: 0, camas: '', capas: Object.keys(CAPAS).join('.'), vista: '', fondo: '' };
+  const VACIO = { pais: 'croacia', zona: '', semana: '', max: 0, origen: '', tipo: '', piscina: '', playa: 0, camas: '', capas: Object.keys(CAPAS).join('.'), vista: '', fondo: '' };
   const deURL = () => new URLSearchParams(location.search || (location.hash.startsWith('#?') ? location.hash.slice(1) : ''));
-  const q0 = deURL(), f = { ...VACIO }; let sel = null;
-  { const q = deURL(); for (const k in f) if (q.has(k)) f[k] = typeof VACIO[k] === 'number' ? +q.get(k) || 0 : q.get(k); if (!VIAJE.paises[f.pais]) f.pais = 'croacia'; if (f.semana && !VIAJE.semanas[f.semana]) f.semana = ''; }
+  const q0 = deURL(), f = { ...VACIO }; let sel = null, zonaAbierta = null;
+  { const q = deURL(); for (const k in f) if (q.has(k)) f[k] = typeof VACIO[k] === 'number' ? +q.get(k) || 0 : q.get(k); if (!VIAJE.paises[f.pais]) f.pais = 'croacia'; if (f.semana && !VIAJE.semanas[f.semana]) f.semana = ''; if (f.zona && (ZONAS[f.zona] || {}).pais !== f.pais) f.zona = ''; }
   function aURL() {
-    const q = new URLSearchParams(); for (const k in f) if (f[k] !== VACIO[k]) q.set(k, f[k]); if (sel) q.set('casa', sel.c.id);
+    const q = new URLSearchParams(); for (const k in f) if (f[k] !== VACIO[k]) q.set(k, f[k]); if (GRUPO !== 8) q.set('n', GRUPO); if (sel) q.set('casa', sel.c.id); 
     const s = q.toString().replace(/%2C/g, ',');
     try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) { location.replace('#?' + s); } /* abierto con doble clic, el navegador solo deja tocar la almohadilla */
   }
 
   /* ── qué casas quedan ── */
-  const semanasDe = p => Object.keys(VIAJE.semanas).filter(s => VIAJE.casas.some(c => c.pais === p && c.precios[s]));
-  const cumple = c => (!f.tipo || c.tipo === f.tipo) && (!f.piscina || f.piscina.split(',').includes(c.piscina || '?')) && (!f.camas || c.camas >= 10) && (!f.playa || (c.mp && c.mp[0] <= f.playa));
+  const semanasDe = p => Object.keys(VIAJE.semanas).filter(s => VIAJE.casas.some(c => c.pais === p && precioCasa(c, s)));
+  const cumple = c => (!f.zona || c.zona === f.zona) && (!f.tipo || c.tipo === f.tipo) && (!f.piscina || f.piscina.split(',').includes(c.piscina || '?')) && (!f.camas || c.camas >= GRUPO) && (!f.playa || (c.mp && c.mp[0] <= f.playa));
   let R = [], sinVuelo = [];
   function calcula() {
     R = []; sinVuelo = [];
     for (const c of VIAJE.casas) {
       if (!cumple(c)) continue;
       const S = f.semana && semanasDe(c.pais).includes(f.semana) ? [f.semana] : f.semana && c.pais === f.pais ? [f.semana] : Object.keys(c.precios), v = mejorDe(c, S, f.origen);
-      if (v) { if (!f.max || Math.round(v.total) <= f.max) R.push(v); } else if (S.some(s => c.precios[s])) sinVuelo.push(c);
+      if (v) { if (!f.max || Math.round(v.total) <= f.max) R.push(v); } else if (S.some(s => precioCasa(c, s))) sinVuelo.push(c);
     }
     R.sort((a, b) => a.total - b.total);
   }
@@ -132,11 +134,13 @@
     for (const s of SITIOS) {
       const luce = marcado === s.id, cerca = sel && sel.cerca && sel.cerca.has(s.id); if (!luce && (!on.includes(s.capa) || z < (s.top ? 6.2 : cerca ? 8 : 9))) continue;
       const p = map.project(s.ll); if (!dentro(p)) continue;
-      const nombre = luce || z >= (s.top ? 8.6 : 10.2), con = { x: p.x + (nombre ? s.w / 2 - 15 : 0), y: p.y, w: nombre ? s.w : 30, h: 30 }, solo = { x: p.x, y: p.y, w: 30, h: 30 };
-      const hay = q => puestas.some(o => choca(o, q)), usa = luce || !hay(con) ? con : !hay(solo) ? solo : null; if (!usa) continue;
-      const n = nodo('s' + s.id, 'sitio-m' + (usa === solo || !nombre ? ' mudo' : '') + (luce ? ' marcada' : ''), n => { n.dataset.sitio = s.id; n.innerHTML = picto(s.capa) + '<span>' + seguro(s.n) + '</span>'; n.setAttribute('aria-label', s.n); });
-      n.style.transform = 'translate(' + Math.round(p.x - 15) + 'px,' + Math.round(p.y - 15) + 'px)'; if (n.zz !== (luce ? 45 : 10)) { n.zz = luce ? 45 : 10; n.style.zIndex = n.zz; } puestas.push(usa);
+      const nombre = luce || z >= (s.top ? 8.6 : 10.2), vis = s.foto && z >= 8.8 && (movil.matches || p.x > 256) && (s.top || cerca || z >= 11.5) && { x: p.x, y: p.y, w: 112, h: 98, foto: true }, con = { x: p.x + (nombre ? s.w / 2 - 15 : 0), y: p.y, w: nombre ? s.w : 30, h: 30 }, solo = { x: p.x, y: p.y, w: 30, h: 30 };
+      const hay = q => puestas.some(o => choca(o, q)), usa = vis && !hay(vis) ? vis : luce || !hay(con) ? con : !hay(solo) ? solo : null; if (!usa) continue;
+      const n = nodo('s' + s.id, 'sitio-m' + (usa.foto ? ' con-foto' : usa === solo || !nombre ? ' mudo' : '') + (luce ? ' marcada' : ''), n => { n.dataset.sitio = s.id; n.innerHTML = picto(s.capa) + '<span>' + seguro(s.n) + '</span>'; n.setAttribute('aria-label', s.n); });
+      if (usa.foto && !n.img) { n.img = true; n.insertAdjacentHTML('afterbegin', chica(s)); }
+      n.style.transform = 'translate(' + Math.round(p.x - (usa.foto ? 56 : 15)) + 'px,' + Math.round(p.y - (usa.foto ? 49 : 15)) + 'px)'; if (n.zz !== (luce ? 45 : 10)) { n.zz = luce ? 45 : 10; n.style.zIndex = n.zz; } puestas.push(usa);
     }
+    if (z >= 6.4 && z < 9.3) for (const k in ZONAS) { const o = ZONAS[k]; if (!o.ll || f.zona === k) continue; const p = map.project(o.ll); if (!dentro(p)) continue; const n = nodo('z' + k, 'zona-m', n => { n.dataset.zona = k; n.textContent = o.n; }), w = o.n.length * 9.5 + 26, q = [0, -44, 44, -88, 88].map(d => ({ x: p.x, y: p.y + d, w, h: 34 })).find(q => !puestas.some(o => choca(o, q))); if (q) { pon(n, q, 12); puestas.push(q); } else n.usado = false; }
     if (z < 7.6) for (const k in NOMBRE_PAIS) { const [x, y, t] = NOMBRE_PAIS[k], p = map.project([x, y]); if (!dentro(p)) continue; const n = nodo('p' + k, 'pais-m' + (k === f.pais ? ' este' : ''), n => { n.dataset.pais = k; n.textContent = t; }); if (!puestas.some(o => choca(o, { x: p.x, y: p.y, w: t.length * 17, h: 30 }))) pon(n, p, 5); else n.usado = false; }
     nodos.forEach(n => { if (n.hid === n.usado) { n.hid = !n.usado; n.hidden = n.hid; } else if (n.hid === undefined) { n.hid = !n.usado; n.hidden = n.hid; } });
   }
@@ -147,26 +151,29 @@
   map.on('moveend', e => {
     if (!e.originalEvent) return; const h = hueco(), m = map.unproject([(h.left + innerWidth - h.right) / 2, (h.top + innerHeight - h.bottom) / 2]);
     const d = p => Math.min(...VIAJE.casas.filter(c => c.pais === p).map(c => (c.ll[0] - m.lng) ** 2 + (c.ll[1] - m.lat) ** 2)), k = Object.keys(VIAJE.paises).sort((a, b) => d(a) - d(b))[0];
-    if (k !== f.pais && d(k) < 6) { f.pais = k; if (f.semana && !semanasDe(k).includes(f.semana)) f.semana = ''; pinta(); }
+    if (k !== f.pais && d(k) < 6 && !zonaAbierta) { f.pais = k; f.zona = ''; if (f.semana && !semanasDe(k).includes(f.semana)) f.semana = ''; pinta(); }
   });
 
   /* ── mandos ── */
   const topes = () => { const l = VIAJE.casas.filter(c => c.pais === f.pais).map(c => mejorDe(c, Object.keys(c.precios), f.origen)).filter(Boolean).map(v => v.total); return l.length ? [Math.floor(Math.min(...l) / 10) * 10 + 10, Math.ceil(Math.max(...l) / 10) * 10] : [500, 900]; };
   const op = (k, v, t, multi) => { const on = multi ? f[k].split(',').includes(v) : String(f[k] || '') === v; return '<button type="button" class="op" data-k="' + k + '" data-v="' + v + '"' + (multi ? ' data-multi' : '') + ' aria-pressed="' + on + '">' + t + '</button>'; };
+  const zonasDe = p => Object.values(ZONAS).filter(z => z.pais === p && VIAJE.casas.some(c => c.zona === z.id));
   const FILTROS = {
+    zona: ['Zona', () => f.zona ? ZONAS[f.zona].n : 'Zona', () => op('zona', '', 'Todas') + zonasDe(f.pais).map(z => op('zona', z.id, z.n)).join('')],
     max: ['Precio', () => f.max ? 'Hasta ' + eur(f.max) : 'Precio', () => { const [a, b] = topes(); return '<label class="barra"><output>' + (f.max ? 'Hasta ' + eur(f.max) : 'Sin tope') + '</output><input type="range" min="' + a + '" max="' + b + '" step="10" value="' + (f.max || b) + '" aria-label="Precio máximo por persona"></label>'; }],
     origen: ['Salida', () => f.origen ? 'Desde ' + VIAJE.origenes[f.origen] : 'Salida', () => op('origen', '', 'Cualquiera') + Object.entries(VIAJE.origenes).filter(o => VIAJE.llegar.some(l => l.pais === f.pais && l.o === o[0])).map(o => op('origen', o[0], o[1])).join('')],
     tipo: ['Tipo', () => ({ casa: 'Villa o casa entera', apartamento: 'Apartamento' }[f.tipo] || 'Tipo'), () => op('tipo', '', 'Todo') + op('tipo', 'casa', 'Villa o casa entera') + op('tipo', 'apartamento', 'Apartamento')],
     piscina: ['Piscina', () => f.piscina ? 'Piscina ' + f.piscina.split(',').map(x => ({ no: 'no' }[x] || x)).join(' o ') : 'Piscina', () => op('piscina', 'privada', 'Privada', 1) + op('piscina', 'compartida', 'Compartida', 1) + op('piscina', 'no', 'Sin piscina', 1)],
     playa: ['Playa en coche', () => f.playa ? 'Playa a ' + f.playa + ' min' : 'Playa', () => op('playa', '', 'Da igual') + [5, 10, 20, 30].map(n => op('playa', String(n), n + ' min')).join('')],
-    camas: ['Camas', () => f.camas ? 'Diez camas de verdad' : 'Camas', () => op('camas', '', 'Da igual') + op('camas', '1', 'De verdad para los diez')],
+    camas: ['Camas', () => f.camas ? 'Todos en cama de verdad' : 'Camas', () => op('camas', '', 'Da igual') + op('camas', '1', 'De verdad para los ' + LETRAS[GRUPO])],
   };
   const pastillas = $('.pastillas'), cuadro = $('.cuadro'); let abierto = null;
   const activos = () => Object.keys(FILTROS).filter(k => f[k]).length;
   function mandos() {
     pastillas.innerHTML = movil.matches ? '<button type="button" class="pastilla' + (activos() ? ' on' : '') + '" data-f="todo" aria-expanded="' + (abierto === 'todo') + '">' + (activos() ? '' : picto('filtros')) + 'Filtros' + (activos() ? ' (' + activos() + ')' : '') + '</button>'
       : Object.entries(FILTROS).map(([k, x]) => '<button type="button" class="pastilla' + (f[k] ? ' on' : '') + '" data-f="' + k + '" aria-expanded="' + (abierto === k) + '">' + x[1]() + '</button>').join('') + (activos() ? '<button type="button" class="pastilla quita" data-limpia>Quitar filtros</button>' : '');
-    $('.paises').innerHTML = Object.entries(VIAJE.paises).map(p => '<button type="button" data-pais="' + p[0] + '" aria-pressed="' + (p[0] === f.pais) + '">' + p[1] + '</button>').join('');
+    $('.somos').innerHTML = [8, 9].map(n => '<button type="button" data-somos="' + n + '" aria-pressed="' + (n === GRUPO) + '"><span class="w">Somos\u00a0</span>' + n + '</button>').join('');
+    $('.paises:not(.somos)').innerHTML = Object.entries(VIAJE.paises).map(p => '<button type="button" data-pais="' + p[0] + '" aria-pressed="' + (p[0] === f.pais) + '">' + p[1] + '</button>').join('');
     if (abierto) dibujaCuadro();
   }
   function dibujaCuadro() {
@@ -187,13 +194,13 @@
   function pinta() {
     if (mini.dataset.tipo === 'casa') quitaMini(); calcula(); mandos(); dibujaSemanas(); coloca(); const l = aqui(), sv = sinVuelo.filter(c => c.pais === f.pais).length;
     $('.cuenta-m').innerHTML = l.length ? '<b>' + cuantas() + '</b> desde ' + eur(l[0].total) : '<b>Ninguna casa</b> con esto';
-    $('.sin-vuelo').hidden = !sv; $('.sin-vuelo').textContent = sv ? 'y ' + sv + (sv === 1 ? ' más sin vuelo directo' : ' más sin vuelo directo') : '';
+    $('.sin-vuelo').hidden = !sv; $('.sin-vuelo').textContent = sv ? 'y ' + sv + (sv === 1 ? ' más sin vuelo con precio' : ' más sin vuelo con precio') : '';
     $$('.capas [data-capa]').forEach(b => b.setAttribute('aria-pressed', f.capas.split('.').includes(b.dataset.capa)));
     if (f.vista === 'lista') dibujaLista(); aURL();
   }
 
   /* ── la misma búsqueda, en lista ── */
-  const tarjeta = v => { const c = v.casa; return '<li><button type="button" class="tarjeta" data-casa="' + c.id + '"><span data-foto>' + imagen(c.fotos[0], 720, 'loading="lazy"') + '</span><b>' + eur(v.total) + '</b><strong>' + seguro(c.nombre) + '</strong><span>' + seguro([c.lugar, corta(v.semana) + ' julio', /ida$/.test(c.piscina || '') || c.piscina === 'privada' ? 'piscina ' + c.piscina : '', madruga(v)].filter(Boolean).join(', ')) + '</span></button></li>'; };
+  const tarjeta = v => { const c = v.casa; return '<li><button type="button" class="tarjeta" data-casa="' + c.id + '"><span data-foto>' + imagen(c.fotos[0], 720, 'loading="lazy"') + '</span><b>' + eur(v.total) + '</b><strong>' + seguro(c.nombre) + '</strong><span>' + seguro([c.lugar, corta(v.semana) + ' julio', v.barco ? 'en ferry' : '', /ida$/.test(c.piscina || '') || c.piscina === 'privada' ? 'piscina ' + c.piscina : '', madruga(v)].filter(Boolean).join(', ')) + '</span></button></li>'; };
   function dibujaLista() { const l = aqui(); $('ul', lista).innerHTML = l.map(tarjeta).join('') || '<li class="nada">Ninguna casa encaja. Quitad algún filtro.</li>'; }
   function vista(v) { f.vista = v; lista.hidden = v !== 'lista'; document.body.classList.toggle('en-lista', v === 'lista'); $('[data-vista]').innerHTML = v === 'lista' ? picto('mapa') + 'Mapa' : picto('lista') + 'Lista'; pinta(); if (v !== 'lista') map.resize(); }
 
@@ -203,45 +210,60 @@
   const miniCasa = v => asoma('<span class="foto-m" data-foto>' + imagen(v.casa.fotos[0], 1200) + '</span><span class="pie-m"><b>' + seguro(v.casa.nombre) + '</b><span>' + seguro(v.casa.lugar) + (v.total ? ', ' + eur(v.total) + (madruga(v) ? ', ' + madruga(v) : '') : '') + '</span></span>', 'casa');
   function miniSitio(s) {
     const m = sel && (sel.c.cerca || []).find(x => x[0] === s.id);
-    asoma((s.foto ? '<span class="foto-m" data-foto>' + imagen(s.foto, 1600) + '</span>' : '') + '<span class="pie-m"><b>' + seguro(s.n) + '</b><span>' + seguro(s.frase || '') + '</span>' + (m || s.precio ? '<span>' + seguro([m && m[1] + ' min en coche desde la casa', s.precio].filter(Boolean).join(' · ')) + '</span>' : '') + '</span>', 'sitio');
+    const F = s.fotos || (s.foto ? [s.foto] : []);
+    asoma((s.foto ? '<span class="foto-m" data-foto>' + imagen(s.foto, 1600) + '</span>' + (F.length > 1 ? '<span class="tiras">' + F.map((x, i) => '<button type="button" data-mf="' + i + '" data-s="' + seguro(s.id) + '" aria-label="Foto ' + (i + 1) + '" aria-pressed="' + !i + '">' + imagen({ ...x, src: x.m || x.src, alt: '' }, 480) + '</button>').join('') + '</span>' : '') : '') + '<span class="pie-m"><b>' + seguro(s.n) + '</b><span>' + seguro(s.frase || '') + '</span>' + (m || s.precio ? '<span>' + seguro([m && m[1] + ' min en coche desde la casa', s.precio, s.dur].filter(Boolean).join(' · ')) + '</span>' : '') + (s.url ? '<a href="' + seguro(s.url) + '" target="_blank" rel="noopener noreferrer">Ver precios y reservas</a>' : '') + '</span>', 'sitio');
   }
 
   /* ── ficha de una casa ── */
-  const camas = c => c.camas == null ? 'La ficha no aclara cuántas camas son de verdad' : c.camas >= 10 ? 'Cama de verdad para los diez' : c.camas + ' en cama, ' + (10 - c.camas) + ' en sofá cama';
+  const camas = c => c.camas == null ? 'La ficha no aclara cuántas camas son de verdad' : c.camas >= GRUPO ? 'Cama de verdad para los ' + LETRAS[GRUPO] : c.camas + ' en cama, ' + (GRUPO - c.camas) + ' en sofá cama';
   const mas = '<svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path class="v" d="M10.5 3h3v18h-3z"/><path d="M3 10.5h18v3H3z"/></svg>';
   const PISCINA = { privada: 'Piscina privada', compartida: 'Piscina compartida', no: 'Sin piscina', 'sin aclarar': 'Piscina, sin aclarar si es privada', 'sin confirmar': 'Piscina sin confirmar' };
   function forma(o, on) {
-    const quien = o.propio ? seguro(VIAJE.origenes[o.o]) + (o.barco ? ', con ferry a Italia' : ', por carretera') : seguro(VIAJE.origenes[o.o]) + ' – ' + seguro(puerta(o.e));
-    const como = o.propio ? '<strong>' + horas(o.puerta) + ' por trayecto</strong>' : (o.sin ? '' : picto('avion') + eur(o.v)) + (o.modo === 'bus' ? picto('bus o ferry') + 'bus y coche' : o.hc ? picto('coche') + horas(o.hc) : '') + (o.puerta ? '<span>' + horas(o.puerta) + ' en total</span>' : '');
+    const quien = o.propio ? seguro(VIAJE.origenes[o.o]) + (o.barco ? ' – Barcelona, y ferry de noche' : ', por carretera') : seguro(VIAJE.origenes[o.o]) + ' – ' + seguro(puerta(o.e));
+    const como = o.propio ? picto('barcos') + eur(o.c) + '<span>' + horas(o.puerta) + ' en total</span>' + (o.cama8 ? '<strong>En butaca. Con camarote, unos ' + eur(o.cama8) + ' más</strong>' : '') : (o.sin ? '' : picto('avion') + eur(o.v)) + (o.modo === 'bus' ? picto('bus o ferry') + 'bus y coche' : o.hc ? picto('coche') + horas(o.hc) : '') + (o.puerta ? '<span>' + horas(o.puerta) + ' en total</span>' : '');
     const nota = [o.rapida && 'Más rápida', madruga(o)].filter(Boolean).join(', ');
     return '<button type="button" data-o="' + o.id + '" aria-pressed="' + on + '"' + (o.sin ? ' disabled' : '') + '><span class="ruta">' + quien + '</span><b>' + (o.sin ? 'sin precio' : eur(o.total)) + '</b><span class="como">' + como + '</span>' + (nota ? '<em>' + nota + '</em>' : '') + '</button>';
   }
+  /* fotos de la zona, qué ver con su foto y planes con su precio: lo mismo en la ficha de una casa y en la de una zona */
+  const chica = s => imagen({ ...s.foto, src: s.foto.m || s.foto.src, alt: '' }, 480, 'loading="lazy"');
+  const conFoto = l => l.length ? '<ul class="ver-z">' + l.map(([s, m]) => '<li><button type="button" data-cerca="' + seguro(s.id) + '"><span data-foto>' + chica(s) + '</span><b>' + seguro(s.n) + '</b>' + (m != null ? '<span>' + m + ' min</span>' : '') + '</button></li>').join('') + '</ul>' : '';
+  const planes = l => l.length ? '<h3>Planes y precios</h3><p>Por persona. No están sumados en el total.</p><ul class="cerca planes">' + l.map(([s, m]) => '<li><button type="button" data-cerca="' + seguro(s.id) + '">' + picto(s.capa) + '<span>' + seguro(s.n) + '<small>' + seguro([m != null && 'a ' + m + ' min', s.dur].filter(Boolean).join(', ')) + '</small></span><b>' + seguro(s.precio) + '</b></button></li>').join('') + '</ul>' : '';
+  const fotosF = c => '<div class="foto-f" data-foto><button type="button" class="ver-f" data-crece aria-label="Ver la foto en grande">' + imagen(c.fotos[fotoN], 1200) + '</button>' + (c.fotos.length > 1 ? '<div class="tiras">' + c.fotos.slice(0, 8).map((x, i) => '<button type="button" data-n="' + i + '" aria-label="Foto ' + (i + 1) + '" aria-pressed="' + (i === fotoN) + '">' + imagen({ ...x, src: x.m || x.src, alt: '' }, 480) + '</button>').join('') + '</div>' : '') + '</div><button type="button" class="cerrar-f" data-cierra-ficha>Cerrar</button><div class="rollo">';
+  let fotoN = 0;
+  /* ── ficha de una zona: cómo es, qué hay y qué cuesta ── */
+  function abreZona(k) {
+    const Z = ZONAS[k]; if (!Z) return; sel = null; zonaAbierta = k; fotoN = 0; marcado = null; quitaMini(); cierraCuadro();
+    const del = SITIOS.filter(s => s.zona === k), casas = R.filter(v => v.casa.zona === k).slice(0, 5);
+    ficha.innerHTML = (Z.fotos && Z.fotos.length ? fotosF(Z) : '<button type="button" class="cerrar-f" data-cierra-ficha>Cerrar</button><div class="rollo">') + '<h2>' + seguro(Z.n) + '</h2><p>' + seguro(Z.resumen) + '</p>'
+      + (casas.length ? '<h3>Casas más baratas</h3><ul class="cerca casas-z">' + casas.map(v => '<li><button type="button" data-casa="' + v.casa.id + '"><span data-foto>' + imagen(v.casa.fotos[0], 480, 'loading="lazy"') + '</span><span>' + seguro(v.casa.nombre) + (v.casa.nombre.includes(v.casa.lugar) ? '' : '<small>' + seguro(v.casa.lugar) + '</small>') + '</span><b>' + eur(v.total) + '</b></button></li>').join('') + '</ul>' : '')
+      + '<h3>Qué ver</h3>' + conFoto(del.filter(s => s.foto && !s.act).filter((s, i, l) => l.findIndex(y => y.foto.src === s.foto.src) === i).slice(0, 14).map(s => [s])) + planes(del.filter(s => s.act && s.precio).sort((a, b) => a.pp - b.pp).map(s => [s])) + '</div>';
+    ficha.hidden = false; ficha.classList.remove('alta'); document.body.classList.add('con-ficha'); trayecto(false); pinta(); encuadra([...VIAJE.casas.filter(c => c.zona === k).map(c => c.ll), ...del.filter(s => s.top).map(s => s.ll)]);
+  }
   function abre(id, o = {}) {
     const c = casaPorId(id); if (!c) return;
-    const s = o.semana || (f.semana && c.precios[f.semana] ? f.semana : (mejorDe(c, Object.keys(c.precios), f.origen) || { semana: Object.keys(c.precios)[0] }).semana);
-    sel = { c, semana: s, op: buena(c, s, f.origen), foto: 0, cerca: new Set((c.cerca || []).map(x => x[0])) };
-    if (c.pais !== f.pais) { f.pais = c.pais; if (f.semana && !semanasDe(c.pais).includes(f.semana)) f.semana = ''; }
+    const s = o.semana || (f.semana && precioCasa(c, f.semana) ? f.semana : (mejorDe(c, Object.keys(c.precios), f.origen) || { semana: Object.keys(c.precios)[0] }).semana);
+    zonaAbierta = null; fotoN = 0; sel = { c, semana: s, op: buena(c, s, f.origen), foto: 0, cerca: new Set((c.cerca || []).map(x => x[0])) };
+    if (f.zona && f.zona !== c.zona) f.zona = ''; if (c.pais !== f.pais) { f.pais = c.pais; if (f.semana && !semanasDe(c.pais).includes(f.semana)) f.semana = ''; }
     quitaMini(); cierraCuadro(); dibujaFicha(); ficha.hidden = false; ficha.classList.remove('alta'); $('.rollo', ficha).scrollTop = 0; document.body.classList.add('con-ficha'); pinta(); trayecto(false);
     const lejos = map.getZoom() < 8 || o.vuela; if (lejos || tapada(c.ll)) centra(c.ll, lejos ? Math.max(map.getZoom(), 9) : 0);
   }
-  function cierra() { if (!sel) return; quitaMini(); const id = sel.c.id; sel = null; ficha.hidden = true; document.body.classList.remove('con-ficha'); viajeA = null; map.getSource('viaje') && map.getSource('viaje').setData({ type: 'FeatureCollection', features: [] }); marcado = null; coloca(); aURL(); const n = nodos.get('c' + id); if (n && !n.hidden) n.focus({ preventScroll: true }); }
+  function cierra() { if (zonaAbierta) { zonaAbierta = null; ficha.hidden = true; quitaMini(); document.body.classList.remove('con-ficha'); marcado = null; coloca(); aURL(); return; } if (!sel) return; quitaMini(); const id = sel.c.id; sel = null; ficha.hidden = true; document.body.classList.remove('con-ficha'); viajeA = null; map.getSource('viaje') && map.getSource('viaje').setData({ type: 'FeatureCollection', features: [] }); marcado = null; coloca(); aURL(); const n = nodos.get('c' + id); if (n && !n.hidden) n.focus({ preventScroll: true }); }
   function dibujaFicha() {
     const { c, op, semana } = sel, S = semanasDe(c.pais), O = opciones(c, semana, f.origen), y = $('.rollo', ficha) ? $('.rollo', ficha).scrollTop : 0;
     const li = (n, t) => t ? '<li>' + picto(n) + '<span>' + seguro(t) + '</span></li>' : '';
-    const cerca = (c.cerca || []).filter(x => x[2] && porId[x[0]]).slice(0, 8);
-    ficha.innerHTML = '<div class="foto-f" data-foto><button type="button" class="ver-f" data-crece aria-label="Ver la foto en grande">' + imagen(c.fotos[sel.foto], 1200) + '</button>'
-      + (c.fotos.length > 1 ? '<div class="tiras">' + c.fotos.map((x, i) => '<button type="button" data-n="' + i + '" aria-label="Foto ' + (i + 1) + '" aria-pressed="' + (i === sel.foto) + '">' + imagen({ ...x, alt: '' }, 480) + '</button>').join('') + '</div>' : '') + '</div>'
-      + '<button type="button" class="cerrar-f" data-cierra-ficha>Cerrar</button><div class="rollo">'
+    const todo = (c.cerca || []).map(x => [porId[x[0]], x[1]]).filter(x => x[0]), ver = todo.filter(x => x[0].foto && !x[0].act && x[1] <= 100).filter((x, i, l) => l.findIndex(y => y[0].foto.src === x[0].foto.src) === i).slice(0, 24).sort((a, b) => !!b[0].top - !!a[0].top || a[1] - b[1]).slice(0, 12).sort((a, b) => a[1] - b[1]), hacer = todo.filter((x, i, l) => l.findIndex(y => y[0].n === x[0].n) === i).filter(x => x[0].act && x[0].precio && x[1] <= 120).slice(0, 10), Z = ZONAS[c.zona];
+    ficha.innerHTML = fotosF(c)
       + '<h2>' + seguro(c.nombre) + '</h2><p>' + seguro([c.lugar, c.tipo === 'apartamento' ? 'apartamento' : c.villa ? 'villa entera' : 'casa entera'].join(', ')) + '</p>'
-      + (op ? '<p class="total-f">' + eur(op.total) + '<small> por persona</small></p><dl class="suma">' + partes(op).map(p => '<div><dt>' + picto(p[0] === 'vuelo' ? 'avion' : p[0]) + '<span class="sr">' + p[0] + '</span></dt><dd>' + eur(p[1]) + '</dd></div>').join('') + '</dl>' + (op.pega ? '<p class="pega">' + seguro(op.pega) + '.</p>' : '') : '<p class="total-f">' + eur(c.precios[semana] / 10) + '<small> solo la casa</small></p><p>Esa semana no hay vuelo directo con precio.</p>')
+      + (op ? '<p class="total-f">' + eur(op.total) + '<small> por persona</small></p><dl class="suma">' + partes(op).map(p => '<div><dt>' + picto(p[0] === 'vuelo' ? 'avion' : p[0] === 'ferry y gasolina' ? 'barcos' : p[0]) + '<span class="sr">' + p[0] + '</span></dt><dd>' + eur(p[1]) + '</dd></div>').join('') + '</dl>' + (op.pega ? '<p class="pega">' + seguro(op.pega) + '.</p>' : '') : '<p class="total-f">' + eur((precioCasa(c, semana) || c.precios[semana]) / GRUPO) + '<small> solo la casa</small></p><p>Esa semana no hay vuelo directo con precio.</p>')
+      + (GRUPO === 9 && c.para8 && !(c.precios9 || {})[semana] ? '<p class="pega">El precio de la casa es para ocho. Con nueve puede subir.</p>' : '')
       + '<div class="acciones"><a class="boton" href="' + seguro(c.url) + '" target="_blank" rel="noopener noreferrer">Verla en ' + seguro(c.portal || 'su web') + '</a>' + (c.url2 ? '<a href="' + seguro(c.url2) + '" target="_blank" rel="noopener noreferrer">Y el segundo piso</a>' : '') + '</div>'
       + '<ul class="rasgos">' + li('cama', camas(c)) + li('piscina', PISCINA[c.piscina] || 'La ficha no dice si hay piscina') + li('playas', c.mp && (c.mp[2] ? 'Playa a ' + c.mp[2] + ', según el anuncio' : (c.mp[1] ? c.mp[1] + ', a ' : 'Playa a ') + c.mp[0] + ' min en coche')) + li('estrella', c.nota && c.resenas > 2 && num(c.nota) + ' sobre ' + c.escala + ', ' + c.resenas + ' reseñas') + (c.reglas || []).map(r => li('noche', r)).join('') + '</ul>'
-      + '<h3>Cada semana</h3><div class="sem-f">' + S.map(s => { const v = buena(c, s, f.origen), hay = c.precios[s]; return '<button type="button" data-sf="' + s + '" aria-pressed="' + (s === semana) + '"' + (hay ? '' : ' disabled') + '><b>' + corta(s) + '</b><span>' + (v ? eur(v.total) : hay ? 'sin vuelo' : (c.ocupadas || []).includes(s) ? 'ocupada' : 'sin precio') + '</span></button>'; }).join('') + '</div>'
-      + (cerca.length ? '<h3>Cerca</h3><ul class="cerca">' + cerca.map(x => '<li><button type="button" data-cerca="' + seguro(x[0]) + '">' + picto((porId[x[0]] || {}).capa || 'pueblos') + '<span>' + seguro(x[2]) + '</span><b>' + x[1] + ' min</b></button></li>').join('') + '</ul>' : '')
+      + '<h3>Cada semana</h3><div class="sem-f">' + S.map(s => { const v = buena(c, s, f.origen), hay = precioCasa(c, s); return '<button type="button" data-sf="' + s + '" aria-pressed="' + (s === semana) + '"' + (hay ? '' : ' disabled') + '><b>' + corta(s) + '</b><span>' + (v ? eur(v.total) : hay ? 'sin vuelo' : (c.ocupadas || []).includes(s) ? 'ocupada' : 'sin precio') + '</span></button>'; }).join('') + '</div>'
+      + (ver.length ? '<h3>Cerca, en coche</h3>' + conFoto(ver) + (Z ? '<button type="button" class="pastilla on zona-b" data-zona="' + Z.id + '">Ver toda la zona</button>' : '') : '') + planes(hacer)
       + (O.length ? '<h3>Cómo llegar</h3><div class="llegar">' + O.filter(o => !o.propio && !o.sin).map(o => forma(o, !!op && o.id === op.id)).join('') + '</div>'
-        + (O.some(o => o.propio) ? '<h4>En vuestro coche</h4><div class="llegar">' + O.filter(o => o.propio).map(o => forma(o, !!op && o.id === op.id)).join('') + '</div>' : '')
+        + (O.some(o => o.propio) ? '<h4>En ferry, con vuestros coches</h4><div class="llegar">' + O.filter(o => o.propio).map(o => forma(o, !!op && o.id === op.id)).join('') + '</div>' : '')
         + (O.some(o => o.sin) ? '<h4>Con escala</h4><div class="llegar">' + O.filter(o => o.sin).map(o => forma(o, false)).join('') + '</div>' : '')
-        + '<p class="nota-f">Horas puerta a puerta y sin atascos. Antes de pagar, pedid por escrito el coche con débito, los diez billetes y que aceptan un grupo de 18 a 23 años.</p>' : '')
+        + '<p class="nota-f">Horas puerta a puerta y sin atascos. Antes de pagar, pedid por escrito el coche con débito, los ' + LETRAS[GRUPO] + ' billetes y que aceptan un grupo de 18 a 23 años.</p>' : '')
       + ((c.letra || []).length ? '<details><summary>Camas, normas y cancelación' + mas + '</summary>' + c.letra.map(l => '<p>' + seguro(l) + '</p>').join('') + '</details>' : '') + '</div>';
     $('.rollo', ficha).scrollTop = y;
   }
@@ -260,7 +282,7 @@
   let espera = 0;
   capaHTML.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); aviso.hidden = true; cierraCuadro();
-    if (b.dataset.pais) return irPais(b.dataset.pais);
+    if (b.dataset.pais) return irPais(b.dataset.pais); if (b.dataset.zona) return abreZona(b.dataset.zona);
     if (b.dataset.sitio) { const s = porId[b.dataset.sitio]; marcado = s.id; miniSitio(s); if (tapada(s.ll)) centra(s.ll); coloca(); return; }
     const g = b.g; if (!g) return; if (g.l.length === 1) return abre(g.l[0].casa.id);
     const xs = g.l.map(v => v.casa.ll), junto = Math.max(...xs.map(p => Math.abs(p[0] - xs[0][0]) + Math.abs(p[1] - xs[0][1]))) < .004;
@@ -269,14 +291,14 @@
   /* varias casas en el mismo pueblo no se separan nunca: se elige de una lista */
   function menuGrupo(g, b) { const r = b.getBoundingClientRect(); aviso.innerHTML = g.l.map(v => '<button type="button" data-casa="' + v.casa.id + '"><span data-foto>' + imagen(v.casa.fotos[0], 480) + '</span><span>' + seguro(v.casa.nombre) + '</span><b>' + eur(v.total) + '</b></button>').join(''); aviso.hidden = false; aviso.style.left = Math.max(10, Math.min(innerWidth - aviso.offsetWidth - 10, r.left)) + 'px'; aviso.style.top = Math.max(hueco().top, Math.min(innerHeight - aviso.offsetHeight - 10, r.bottom + 6)) + 'px'; $('button', aviso).focus(); }
   capaHTML.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.precio-m'); if (b && b.g && b.g.l.length === 1 && !(sel && b.g.fijo)) { clearTimeout(espera); espera = setTimeout(() => miniCasa(b.g.l[0]), 60); } });
-  mini.addEventListener('click', () => { if (movil.matches || mini.dataset.tipo === 'sitio') mini.classList.toggle('grande'); });
+  mini.addEventListener('click', e => { const b = e.target.closest('[data-mf]'); if (b) { const x = porId[b.dataset.s].fotos[+b.dataset.mf], i = $('.foto-m img', mini); i.dataset.b = ruta_img(x.src); i.src = ancho(x, 1600); i.alt = x.alt || ''; $$('.tiras button', mini).forEach(q => q.setAttribute('aria-pressed', q === b)); return; } if (e.target.closest('a')) return; if (movil.matches || mini.dataset.tipo === 'sitio') mini.classList.toggle('grande'); });
   mini.addEventListener('pointerenter', e => { clearTimeout(espera); if (e.pointerType === 'mouse') mini.classList.add('grande'); }); mini.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') mini.classList.remove('grande'); });
   map.on('click', () => { aviso.hidden = true; cierraCuadro(); if (marcado) { marcado = null; coloca(); } quitaMini(); }); map.on('movestart', e => { aviso.hidden = true; if (e.originalEvent && mini.dataset.tipo === 'casa') quitaMini(); });
-  function irPais(p) { if (f.semana && !semanasDe(p).includes(f.semana)) f.semana = ''; if (f.max) f.max = 0; f.pais = p; if (sel && sel.c.pais !== p) cierra(); quitaMini(); pinta(); if (f.vista !== 'lista') encuadra(puntosPais(p), { duration: quieto.matches ? 0 : 1800 }); }
+  function irPais(p) { if (zonaAbierta) cierra(); f.zona = ''; if (f.semana && !semanasDe(p).includes(f.semana)) f.semana = ''; if (f.max) f.max = 0; f.pais = p; if (sel && sel.c.pais !== p) cierra(); quitaMini(); pinta(); if (f.vista !== 'lista') encuadra(puntosPais(p), { duration: quieto.matches ? 0 : 1800 }); }
   document.addEventListener('click', e => {
     const b = e.target.closest('button, a'); if (!b || capaHTML.contains(b)) return; const d = b.dataset;
     if (d.f) { const k = d.f; aviso.hidden = true; if (abierto === k) cierraCuadro(); else { abierto = k; mandos(); const x = $('.op[aria-pressed="true"], input, .op', cuadro); if (x && !movil.matches) x.focus({ preventScroll: true }); } }
-    else if ('k' in d) { if ('multi' in d) { const s = new Set(f[d.k].split(',').filter(Boolean)); s.has(d.v) ? s.delete(d.v) : s.add(d.v); f[d.k] = s.size === 3 ? '' : [...s].join(','); } else f[d.k] = typeof VACIO[d.k] === 'number' ? +d.v : d.v; pinta(); if (sel) refresca(); }
+    else if ('k' in d) { if ('multi' in d) { const s = new Set(f[d.k].split(',').filter(Boolean)); s.has(d.v) ? s.delete(d.v) : s.add(d.v); f[d.k] = s.size === 3 ? '' : [...s].join(','); } else f[d.k] = typeof VACIO[d.k] === 'number' ? +d.v : d.v; if (d.k === 'zona') { cierraCuadro(); if (d.v) return abreZona(d.v); if (zonaAbierta) cierra(); pinta(); return encuadra(puntosPais(f.pais)); } pinta(); if (sel) refresca(); }
     else if ('limpia' in d) { for (const k in FILTROS) f[k] = VACIO[k]; abierto = abierto === 'todo' ? 'todo' : null; if (!abierto) cuadro.hidden = true; pinta(); }
     else if ('cierra' in d) cierraCuadro();
     else if (d.pais && b.closest('.paises')) irPais(d.pais);
@@ -290,10 +312,12 @@
     else if (d.casa) { aviso.hidden = true; const v = f.vista === 'lista'; if (v) vista(''); abre(d.casa, { vuela: v }); }
     else if ('cierraFicha' in d) cierra();
     else if ('crece' in d) $('.foto-f', ficha).classList.toggle('grande');
-    else if (d.n) { sel.foto = +d.n; const i = $('.ver-f img', ficha), x = sel.c.fotos[sel.foto]; i.dataset.b = ruta_img(x.src); i.src = ancho(x, 1200); i.alt = x.alt || ''; $$('.tiras button', ficha).forEach((q, k) => q.setAttribute('aria-pressed', k === sel.foto)); }
+    else if (d.n) { fotoN = +d.n; const i = $('.ver-f img', ficha), x = (sel ? sel.c : ZONAS[zonaAbierta]).fotos[fotoN]; i.dataset.b = ruta_img(x.src); i.src = ancho(x, 1200); i.alt = x.alt || ''; $$('.tiras button', ficha).forEach((q, k) => q.setAttribute('aria-pressed', k === fotoN)); }
     else if (d.sf) { sel.semana = d.sf; const a = sel.op, O = opciones(sel.c, d.sf, f.origen); sel.op = (a && a.elegida && O.find(o => !o.sin && o.o === a.o && o.e === a.e && o.modo === a.modo)) || buena(sel.c, d.sf, f.origen); if (sel.op && a && a.elegida) sel.op.elegida = true; dibujaFicha(); trayecto(false); $('[data-sf="' + d.sf + '"]', ficha).focus({ preventScroll: true }); }
     else if (d.o) { sel.op = opciones(sel.c, sel.semana, f.origen).find(o => o.id === d.o); sel.op.elegida = true; dibujaFicha(); if (movil.matches) ficha.classList.remove('alta'); trayecto(true); $('[data-o="' + d.o + '"]', ficha).focus({ preventScroll: true }); }
-    else if (d.cerca) { const s = porId[d.cerca]; if (!s) return; marcado = s.id; miniSitio(s); encuadra([sel.c.ll, s.ll], { maxZoom: 12 }); coloca(); }
+    else if (d.cerca) { const s = porId[d.cerca]; if (!s) return; marcado = s.id; miniSitio(s); if (sel) encuadra([sel.c.ll, s.ll], { maxZoom: 12 }); else centra(s.ll, Math.max(map.getZoom(), 10.5)); coloca(); }
+    else if (d.zona) abreZona(d.zona);
+    else if (d.somos) { ponGrupo(+d.somos); pinta(); if (sel) { if ((sel.c.plazas || 10) < GRUPO) cierra(); else refresca(); } else if (zonaAbierta) abreZona(zonaAbierta); }
   });
   function refresca() { const O = opciones(sel.c, sel.semana, f.origen); sel.op = O.find(o => sel.op && !o.sin && o.id === sel.op.id) || buena(sel.c, sel.semana, f.origen); dibujaFicha(); trayecto(false); }
   const pasa = (e, on) => { const b = e.target.closest && e.target.closest('[data-cerca]'); if (b) { marcado = on ? b.dataset.cerca : null; coloca(); } };
