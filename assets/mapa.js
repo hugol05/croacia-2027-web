@@ -220,7 +220,7 @@
   const PISCINA = { privada: 'Piscina privada', compartida: 'Piscina compartida', no: 'Sin piscina', 'sin aclarar': 'Piscina, sin aclarar si es privada', 'sin confirmar': 'Piscina sin confirmar' };
   function forma(o, on) {
     const quien = o.propio ? seguro(VIAJE.origenes[o.o]) + (o.barco ? ' – Barcelona, y ferry de noche' : ', por carretera') : seguro(VIAJE.origenes[o.o]) + ' – ' + seguro(puerta(o.e));
-    const como = o.propio ? picto('barcos') + eur(o.c) + '<span>' + horas(o.puerta) + ' en total</span>' + (o.cama8 ? '<strong>En butaca. Con camarote, unos ' + eur(o.cama8) + ' más</strong>' : '') : (o.sin ? '' : picto('avion') + eur(o.v)) + (o.modo === 'bus' ? picto('bus o ferry') + 'bus y coche' : o.hc ? picto('coche') + horas(o.hc) : '') + (o.puerta ? '<span>' + horas(o.puerta) + ' en total</span>' : '');
+    const como = o.propio ? picto('barcos') + eur(o.c) + '<span>' + horas(o.puerta) + ' en total</span>' + (o.cama8 ? '<strong>En butaca. Con camarote, ' + eur(o.cama8) + ' más</strong>' : '') : (o.sin ? '' : picto('avion') + eur(o.v)) + (o.modo === 'bus' ? picto('bus o ferry') + 'bus y coche' : o.hc ? picto('coche') + horas(o.hc) : '') + (o.puerta ? '<span>' + horas(o.puerta) + ' en total</span>' : '');
     const nota = [o.rapida && 'Más rápida', madruga(o)].filter(Boolean).join(', ');
     return '<button type="button" data-o="' + o.id + '" aria-pressed="' + on + '"' + (o.sin ? ' disabled' : '') + '><span class="ruta">' + quien + '</span><b>' + (o.sin ? 'sin precio' : eur(o.total)) + '</b><span class="como">' + como + '</span>' + (nota ? '<em>' + nota + '</em>' : '') + '</button>';
   }
