@@ -179,7 +179,7 @@ b, strong { font-weight: 650; }
 }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } th, td { text-align: left; vertical-align: top; padding: 15px 22px 15px 0; border-bottom: 1px solid var(--linea); }
 thead th { border-bottom: 2px solid var(--tinta); font-weight: 650; } tbody th { font-weight: 400; } td { min-width: 6.4em; } td.min { font-weight: 700; } td b { white-space: nowrap; }
-.fuentes { line-height: 2; }
+.fuentes { line-height: 2; } .lisa :is(td, th, li, p) { overflow-wrap: anywhere; }
 /* clima: noche en verde claro, día en verde lleno */
 .termo { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 26px; font-size: clamp(1.05rem, 1.6vw, 1.5rem); }
 .termo dt { padding: 17px 0; } .termo dd { position: relative; border-bottom: 1px solid var(--linea); }
